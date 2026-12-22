@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101014">
+  <meta name="description" content="CLIENTFLOW — продвижение и рекламные решения для малого бизнеса. Больше клиентов. Больше роста.">
+  <title>CLIENTFLOW — Больше клиентов. Больше роста.</title>
+  <style>
+    :root {
+      --bg: #101014;
+      --panel: #19191f;
+      --panel-2: #202027;
+      --red: #ed343b;
+      --red-dark: #c9252d;
+      --white: #f6f6f8;
+      --muted: #a4a4ae;
+      --line: rgba(255,255,255,.10);
+      --radius: 22px;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--white);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .container { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+    .top-glow {
+      position: absolute; inset: -180px auto auto 45%; width: 620px; height: 500px;
+      background: radial-gradient(circle, rgba(237,52,59,.18), transparent 68%);
+      pointer-events: none; filter: blur(15px);
+    }
+    header {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px);
+      background: rgba(16,16,20,.82); border-bottom: 1px solid var(--line);
+    }
+    .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 900; letter-spacing: .08em; font-size: 19px; }
+    .logo-mark {
+      width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center;
+      background: var(--red); color: white; font-weight: 950; box-shadow: 0 8px 28px rgba(237,52,59,.28);
+    }
+    .nav-links { display: flex; align-items: center; gap: 30px; color: #c8c8ce; font-size: 14px; }
+    .nav-links a:hover { color: white; }
+    .nav-cta, .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      border: 0; border-radius: 12px; padding: 13px 19px; font-weight: 750; cursor: pointer;
+      transition: .2s ease; 
+    }
+    .nav-cta, .btn-primary { background: var(--red); color: white; }
+    .nav-cta:hover, .btn-primary:hover { background: #ff454c; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(237,52,59,.22); }
+    .btn-secondary { border: 1px solid var(--line); background: rgba(255,255,255,.04); color: white; }
+    .btn-secondary:hover { background: rgba(255,255,255,.09); }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: var(--panel); color: white; border-radius: 10px; padding: 9px 12px; }
+    .hero { position: relative; overflow: hidden; padding: 105px 0 95px; }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 55px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #ff777c; font-size: 12px; font-weight: 850; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow:before { content: ""; width: 25px; height: 2px; background: var(--red); }
+    h1 { margin: 22px 0 22px; max-width: 760px; font-size: clamp(43px, 6.3vw, 76px); line-height: 1.04; letter-spacing: -.055em; }
+    h1 span { color: var(--red); }
+    .hero-copy { max-width: 590px; color: var(--muted); font-size: 18px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .hero-note { margin-top: 22px; color: #777781; font-size: 12px; }
+    .hero-card {
+      position: relative; min-height: 390px; padding: 28px; border: 1px solid var(--line); border-radius: 28px;
+      background: linear-gradient(145deg, #25252d, #17171d 70%); box-shadow: 0 30px 90px rgba(0,0,0,.3);
+      overflow: hidden;
+    }
+    .hero-card:after { content: ""; position: absolute; width: 250px; height: 250px; right: -90px; top: -90px; border-radius: 50%; background: rgba(237,52,59,.18); filter: blur(3px); }
+    .card-top { display: flex; justify-content: space-between; color: #b9b9c2; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+    .status-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #54d58b; margin-right: 7px; }
+    .growth-title { margin-top: 45px; color: #a8a8b1; font-size: 14px; }
+    .growth-number { font-size: 58px; font-weight: 900; letter-spacing: -.06em; line-height: 1.15; }
+    .growth-number span { color: var(--red); }
+    .chart { height: 110px; margin: 22px 0 20px; display: flex; align-items: end; gap: 9px; }
+    .chart i { flex: 1; display: block; border-radius: 7px 7px 2px 2px; background: linear-gradient(180deg, #f04b51, #9d2028); opacity: .9; }
+    .chart i:nth-child(1) { height: 23%; opacity: .35; } .chart i:nth-child(2) { height: 37%; opacity: .45; }
+    .chart i:nth-child(3) { height: 31%; opacity: .5; } .chart i:nth-child(4) { height: 54%; }
+    .chart i:nth-child(5) { height: 48%; } .chart i:nth-child(6) { height: 72%; }
+    .chart i:nth-child(7) { height: 65%; } .chart i:nth-child(8) { height: 91%; }
+    .mini-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .mini-stat { background: rgba(255,255,255,.045); border: 1px solid var(--line); border-radius: 13px; padding: 13px; }
+    .mini-stat b { display: block; font-size: 20px; } .mini-stat small { color: var(--muted); }
+    section { padding: 88px 0; }
+    .section-head { max-width: 680px; margin-bottom: 38px; }
+    .section-kicker { color: var(--red); text-transform: uppercase; font-size: 11px; font-weight: 850; letter-spacing: .17em; }
+    h2 { margin: 10px 0 12px; font-size: clamp(32px, 4.3vw, 48px); line-height: 1.12; letter-spacing: -.04em; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 16px; }
+    .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+    .service, .price-card, .step, .portfolio-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+    .service { padding: 24px 21px; min-height: 235px; transition: .2s; }
+    .service:hover, .price-card:hover, .portfolio-card:hover { transform: translateY(-4px); border-color: rgba(237,52,59,.48); }
+    .service-icon { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 13px; background: rgba(237,52,59,.13); color: #ff686e; font-size: 21px; }
+    .service h3 { margin: 20px 0 8px; font-size: 17px; }
+    .service p { margin: 0; color: var(--muted); font-size: 13px; }
+    .pricing { background: #141419; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; align-items: stretch; }
+    .price-card { position: relative; padding: 28px; display: flex; flex-direction: column; }
+    .price-card.featured { border-color: rgba(237,52,59,.7); background: linear-gradient(160deg, rgba(237,52,59,.12), #19191f 42%); }
+    .popular { position: absolute; right: 18px; top: 18px; background: var(--red); border-radius: 100px; padding: 5px 10px; font-size: 10px; font-weight: 850; text-transform: uppercase; letter-spacing: .08em; }
+    .plan { color: #ff777c; font-size: 12px; font-weight: 850; letter-spacing: .14em; }
+    .price { margin: 12px 0 4px; font-size: 43px; line-height: 1; font-weight: 900; letter-spacing: -.06em; }
+    .price small { font-size: 14px; color: var(--muted); letter-spacing: 0; font-weight: 500; }
+    .plan-desc { color: var(--muted); min-height: 44px; font-size: 13px; }
+    .features { list-style: none; padding: 18px 0 24px; margin: 0; flex: 1; border-top: 1px solid var(--line); }
+    .features li { padding: 7px 0; color: #d4d4da; font-size: 13px; }
+    .features li:before { content: "✓"; color: #ff686e; font-weight: 900; margin-right: 9px; }
+    .price-card .btn { width: 100%; }
+    .fine-print { color: #85858e; font-size: 12px; margin-top: 22px; }
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 65px; align-items: center; }
+    .about-panel { padding: 30px; background: linear-gradient(145deg, #24242c, #18181e); border: 1px solid var(--line); border-radius: 25px; }
+    .about-panel strong { display: block; font-size: 24px; line-height: 1.25; margin-bottom: 14px; }
+    .about-panel p { color: var(--muted); margin: 0; }
+    .benefits { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .benefit { display: flex; gap: 13px; }
+    .benefit-mark { flex: 0 0 28px; height: 28px; display: grid; place-items: center; border-radius: 9px; color: #ff777c; background: rgba(237,52,59,.13); font-weight: 900; }
+    .benefit h3 { margin: 0 0 5px; font-size: 15px; } .benefit p { margin: 0; color: var(--muted); font-size: 13px; }
+    .portfolio { background: #141419; border-block: 1px solid var(--line); }
+    .portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .portfolio-card { overflow: hidden; transition: .2s; }
+    .portfolio-art { min-height: 180px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; background: radial-gradient(circle at 80% 20%, rgba(237,52,59,.38), transparent 40%), linear-gradient(135deg, #303039, #19191f); }
+    .portfolio-art.alt { background: radial-gradient(circle at 15% 85%, rgba(237,52,59,.34), transparent 45%), linear-gradient(135deg, #272d33, #19191f); }
+    .portfolio-art.third { background: radial-gradient(circle at 85% 75%, rgba(237,52,59,.34), transparent 42%), linear-gradient(135deg, #38302d, #19191f); }
+    .portfolio-art span { color: #ff858a; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 800; }
+    .portfolio-art b { max-width: 220px; font-size: 27px; line-height: 1.05; letter-spacing: -.04em; }
+    .portfolio-info { padding: 19px 21px 22px; }
+    .portfolio-info h3 { margin: 0 0 6px; font-size: 16px; } .portfolio-info p { margin: 0; color: var(--muted); font-size: 13px; }
+    .demo-note { margin-top: 17px; color: #85858e; font-size: 12px; }
+    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .step { padding: 22px; }
+    .step-num { color: var(--red); font-size: 12px; font-weight: 900; letter-spacing: .12em; }
+    .step h3 { margin: 14px 0 7px; font-size: 16px; } .step p { margin: 0; color: var(--muted); font-size: 13px; }
+    .contact { background: linear-gradient(180deg, #141419, #101014); border-top: 1px solid var(--line); }
+    .contact-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 55px; align-items: start; }
+    .contact-copy p { color: var(--muted); }
+    .contact-link { display: inline-flex; margin-top: 15px; color: #ff777c; font-weight: 750; }
+    form { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 27px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 7px; margin-bottom: 14px; }
+    .field.full { grid-column: 1 / -1; }
+    label { color: #d6d6dc; font-size: 12px; font-weight: 700; }
+    input, select, textarea { width: 100%; border: 1px solid var(--line); outline: none; color: white; background: #111116; border-radius: 11px; padding: 13px 14px; }
+    input:focus, select:focus, textarea:focus { border-color: rgba(237,52,59,.8); }
+    select option { background: #19191f; } textarea { min-height: 105px; resize: vertical; }
+    form .btn { width: 100%; }
+    .form-hint { margin: 12px 0 0; color: #85858e; font-size: 11px; text-align: center; }
+    footer { padding: 28px 0; border-top: 1px solid var(--line); color: #85858e; font-size: 12px; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-inner .logo { color: white; font-size: 15px; }
+    .footer-inner .logo-mark { width: 27px; height: 27px; border-radius: 8px; font-size: 13px; }
+    .toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; z-index: 50; background: #26262e; border: 1px solid var(--line); border-radius: 12px; padding: 12px 17px; color: white; font-size: 13px; transition: .25s; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    @media (max-width: 900px) {
+      .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero-grid { gap: 38px; } .hero-card { max-width: 560px; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { gap: 30px; }
+    }
+    @media (max-width: 680px) {
+      .container { width: min(100% - 30px, var(--max)); }
+      .nav { height: 66px; } .menu-toggle { display: block; }
+      .nav-cta { display: none; }
+      .nav-links { display: none; position: absolute; top: 66px; left: 0; right: 0; padding: 18px 22px 22px; background: #15151b; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 16px; }
+      .nav-links.open { display: flex; }
+      .hero { padding: 75px 0 65px; } .hero-grid { gap: 30px; }
+      .hero-copy { font-size: 16px; } .hero-card { min-height: 350px; padding: 22px; }
+      section { padding: 65px 0; }
+      .services-grid, .pricing-grid, .portfolio-grid, .benefits { grid-template-columns: 1fr; }
+      .service { min-height: auto; }
+      .price-card { padding: 24px; }
+      .steps-grid { grid-template-columns: 1fr 1fr; }
+      .form-grid { grid-template-columns: 1fr; gap: 0; }
+      .field.full { grid-column: auto; }
+      form { padding: 20px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *:before, *:after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="top-glow"></div>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#home" aria-label="CLIENTFLOW — главная"><span class="logo-mark">C</span>CLIENTFLOW</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#services">Услуги</a><a href="#pricing">Тарифы</a><a href="#about">О нас</a><a href="#portfolio">Примеры</a><a href="#contact">Контакты</a>
+      </nav>
+      <a class="nav-cta" href="#contact">Обсудить проект <span>↗</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Реклама и продвижение для бизнеса</div>
+          <h1>Больше клиентов.<br><span>Больше роста.</span></h1>
+          <p class="hero-copy">Помогаем малому бизнесу выглядеть убедительно, рассказывать о своих преимуществах и превращать интерес людей в обращения.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Обсудить задачу <span>↗</span></a>
+            <a class="btn btn-secondary" href="#services">Наши услуги</a>
+          </div>
+          <div class="hero-note">Понятные решения · Честные условия · Работа под задачи бизнеса</div>
+        </div>
+        <div class="hero-card" aria-label="Иллюстрация роста бизнеса">
+          <div class="card-top"><span>CLIENTFLOW / INSIGHT</span><span><i class="status-dot"></i>Работаем на результат</span></div>
+          <div class="growth-title">Сильная подача начинается с системы</div>
+          <div class="growth-number">Идея<span>.</span><br>Стратегия<span>.</span><br>Действие<span>.</span></div>
+          <div class="chart" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="mini-stats">
+            <div class="mini-stat"><b>01</b><small>Разбираем задачу</small></div>
+            <div class="mini-stat"><b>02</b><small>Готовим решение</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head"><div class="section-kicker">Что мы делаем</div><h2>Продвижение, которое начинается с порядка</h2><p>Не предлагаем всё подряд. Подбираем конкретные инструменты под ваш бизнес, аудиторию и бюджет.</p></div>
+        <div class="services-grid">
+          <article class="service"><div class="service-icon">✦</div><h3>Упаковка бизнеса</h3><p>Оформление профиля, описание услуг, позиционирование и понятная подача преимуществ.</p></article>
+          <article class="service"><div class="service-icon">◈</div><h3>Рекламные материалы</h3><p>Идеи акций, рекламные тексты, предложения и концепции креативов для вашей аудитории.</p></article>
+          <article class="service"><div class="service-icon">▤</div><h3>Контент и продвижение</h3><p>Контент-планы, темы публикаций, сценарии сторис и рекомендации по развитию страницы.</p></article>
+          <article class="service"><div class="service-icon">↗</div><h3>Система заявок</h3><p>Удобные способы связи, формы обращений и простая таблица для учёта потенциальных клиентов.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+      <div class="container">
+        <div class="section-head"><div class="section-kicker">Прозрачные условия</div><h2>Выберите свой старт</h2><p>Начальные тарифы для малого бизнеса. Перед началом согласуем точный объём задач и сроки.</p></div>
+        <div class="pricing-grid">
+          <article class="price-card">
+            <div class="plan">START</div><div class="price">50 <small>BYN / месяц</small></div><p class="plan-desc">Для тех, кому нужно привести страницу в порядок.</p>
+            <ul class="features"><li>Оформление профиля</li><li>Описание бизнеса и услуг</li><li>Контент-план</li><li>Идеи публикаций</li></ul>
+            <button class="btn btn-secondary choose-plan" data-plan="START">Выбрать START</button>
+          </article>
+          <article class="price-card featured">
+            <span class="popular">Популярный</span><div class="plan">BUSINESS</div><div class="price">90 <small>BYN / месяц</small></div><p class="plan-desc">Для регулярной коммуникации с аудиторией.</p>
+            <ul class="features"><li>Всё из START</li><li>Рекламные тексты и материалы</li><li>Идеи акций и предложений</li><li>Подготовка контента</li></ul>
+            <button class="btn btn-primary choose-plan" data-plan="BUSINESS">Выбрать BUSINESS</button>
+          </article>
+          <article class="price-card">
+            <div class="plan">PREMIUM</div><div class="price">150 <small>BYN / месяц</small></div><p class="plan-desc">Для тех, кому нужна дополнительная система.</p>
+            <ul class="features"><li>Всё из BUSINESS</li><li>Система приёма заявок</li><li>Сопровождение рекламных кампаний</li><li>Ежемесячный отчёт</li></ul>
+            <button class="btn btn-secondary choose-plan" data-plan="PREMIUM">Выбрать PREMIUM</button>
+          </article>
+        </div>
+        <p class="fine-print">Рекламный бюджет и платные сервисы оплачиваются отдельно. Результаты рекламы зависят от продукта, предложения, аудитории и бюджета; гарантии продаж или количества заявок не предоставляются.</p>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-panel"><div class="section-kicker">CLIENTFLOW</div><strong>Ваш бизнес заслуживает того, чтобы о нём узнали.</strong><p>Мы помогаем структурировать продвижение и делать коммуникацию с клиентами понятнее. Начинаем с задачи, а не с навязывания услуг.</p></div>
+        <div>
+          <div class="section-head"><div class="section-kicker">Почему мы</div><h2>Без сложных слов. С понятным планом.</h2><p>Наша задача — дать бизнесу полезные инструменты, которые можно применять в ежедневной работе.</p></div>
+          <div class="benefits">
+            <div class="benefit"><span class="benefit-mark">✓</span><div><h3>Понятная коммуникация</h3><p>Объясняем, что делаем и зачем.</p></div></div>
+            <div class="benefit"><span class="benefit-mark">✓</span><div><h3>Под ваш бизнес</h3><p>Не используем один шаблон для всех.</p></div></div>
+            <div class="benefit"><span class="benefit-mark">✓</span><div><h3>Прозрачные цены</h3><p>Объём работ согласуем заранее.</p></div></div>
+            <div class="benefit"><span class="benefit-mark">✓</span><div><h3>Фокус на практике</h3><p>Готовим материалы для реального применения.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="portfolio" id="portfolio">
+      <div class="container">
+        <div class="section-head"><div class="section-kicker">Подход в примерах</div><h2>Как могут выглядеть решения</h2><p>Примеры направлений и визуальной подачи для разных сфер малого бизнеса.</p></div>
+        <div class="portfolio-grid">
+          <article class="portfolio-card"><div class="portfolio-art"><span>Beauty / Demo concept</span><b>Уход, который заметен</b></div><div class="portfolio-info"><h3>Beauty-студия</h3><p>Идея сезонного предложения и аккуратная упаковка услуг.</p></div></article>
+          <article class="portfolio-card"><div class="portfolio-art alt"><span>Auto / Demo concept</span><b>Авто в надёжных руках</b></div><div class="portfolio-info"><h3>Автосервис</h3><p>Понятное описание услуг и рекламная коммуникация.</p></div></article>
+          <article class="portfolio-card"><div class="portfolio-art third"><span>Food / Demo concept</span><b>Вкусный повод вернуться</b></div><div class="portfolio-info"><h3>Кафе и доставка</h3><p>Идея акции и контент для привлечения внимания.</p></div></article>
+        </div>
+        <p class="demo-note">Важно: это демонстрационные концепции, а не реальные клиентские кейсы или подтверждённые результаты.</p>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="container">
+        <div class="section-head"><div class="section-kicker">Как всё устроено</div><h2>Четыре шага к запуску</h2><p>Сначала знакомимся с задачей, затем согласуем объём работы и приступаем.</p></div>
+        <div class="steps-grid">
+          <article class="step"><div class="step-num">ШАГ 01</div><h3>Заявка</h3><p>Вы рассказываете о бизнесе и о том, что хотите улучшить.</p></article>
+          <article class="step"><div class="step-num">ШАГ 02</div><h3>Разбор</h3><p>Уточняем аудиторию, текущую подачу и приоритеты.</p></article>
+          <article class="step"><div class="step-num">ШАГ 03</div><h3>План</h3><p>Согласуем список задач, сроки и стоимость.</p></article>
+          <article class="step"><div class="step-num">ШАГ 04</div><h3>Работа</h3><p>Готовим материалы и передаём их вам на согласование.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <div class="section-kicker">Начнём разговор</div><h2>Расскажите о своём бизнесе</h2>
+          <p>Оставьте короткую заявку. Она подготовит сообщение в Telegram, где вы сможете проверить его и отправить нам.</p>
+          <a class="contact-link" href="https://t.me/ankairz" target="_blank" rel="noopener">Написать напрямую: @ankairz ↗</a>
+        </div>
+        <form id="leadForm">
+          <div class="form-grid">
+            <div class="field"><label for="name">Ваше имя *</label><input id="name" name="name" placeholder="Как к вам обращаться" required></div>
+            <div class="field"><label for="business">Название бизнеса *</label><input id="business" name="business" placeholder="Например, студия красоты" required></div>
+            <div class="field"><label for="contactWay">Ваш Telegram или телефон *</label><input id="contactWay" name="contactWay" placeholder="@username или номер" required></div>
+            <div class="field"><label for="plan">Интересующий тариф</label><select id="plan" name="plan"><option value="Пока не определился">Пока не определился</option><option>START — 50 BYN</option><option>BUSINESS — 90 BYN</option><option>PREMIUM — 150 BYN</option></select></div>
+            <div class="field full"><label for="task">Чем можем помочь?</label><textarea id="task" name="task" placeholder="Коротко опишите задачу или цель..."></textarea></div>
+          </div>
+          <button class="btn btn-primary" type="submit">Подготовить заявку в Telegram <span>↗</span></button>
+          <p class="form-hint">Сообщение не отправляется автоматически — вы сможете проверить и отправить его в Telegram самостоятельно.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-inner"><a class="logo" href="#home"><span class="logo-mark">C</span>CLIENTFLOW</a><span>© <span id="year"></span> CLIENTFLOW. Больше клиентов. Больше роста.</span><a href="https://t.me/ankairz" target="_blank" rel="noopener">@ankairz ↗</a></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const TELEGRAM_USERNAME = "ankairz";
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.textContent = "☰";
+    }));
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.querySelectorAll(".choose-plan").forEach(button => {
+      button.addEventListener("click", () => {
+        const plan = button.dataset.plan;
+        const select = document.getElementById("plan");
+        select.value = plan + (plan === "START" ? " — 50 BYN" : plan === "BUSINESS" ? " — 90 BYN" : " — 150 BYN");
+        document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    const toast = document.getElementById("toast");
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.setTimeout(() => toast.classList.remove("show"), 3200);
+    }
+
+    document.getElementById("leadForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const data = new FormData(event.currentTarget);
+      const name = String(data.get("name") || "").trim();
+      const business = String(data.get("business") || "").trim();
+      const contact = String(data.get("contactWay") || "").trim();
+      if (!name || !business || !contact) {
+        showToast("Заполните обязательные поля.");
+        return;
+      }
+      const message = [
+        "Здравствуйте! Новая заявка с сайта CLIENTFLOW.",
+        "",
+        "Имя: " + name,
+        "Бизнес: " + business,
+        "Контакт: " + contact,
+        "Тариф: " + String(data.get("plan") || "Не выбран"),
+        "Задача: " + (String(data.get("task") || "").trim() || "Не указана")
+      ].join("\n");
+
+      const telegramUrl = "https://t.me/" + TELEGRAM_USERNAME + "?text=" + encodeURIComponent(message);
+      const opened = window.open(telegramUrl, "_blank", "noopener,noreferrer");
+      if (!opened) {
+        try {
+          await navigator.clipboard.writeText(message);
+          showToast("Текст заявки скопирован. Откройте @"+TELEGRAM_USERNAME+" и вставьте его.");
+        } catch {
+          showToast("Не удалось открыть Telegram. Напишите нам: @"+TELEGRAM_USERNAME);
+        }
+      } else {
+        showToast("Telegram открыт. Проверьте сообщение и отправьте его.");
+      }
+    });
+  </script>
+</body>
+</html>
